@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Home - Version B</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+    window.APP = {
+      username: "{{ username }}",
+      version: "{{ version }}"
+    };
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Home — Version B</h1>
+    <p>Welcome, <strong>{{ username }}</strong> — you are in <strong>B</strong>.</p>
+
+    <button id="ctaB" class="big" onclick="track('ctaB')">Press Here (B)</button>
+    <p><small>Version B uses a green CTA and different wording.</small></p>
+
+    <p><a href="{{ url_for('logout') }}">Logout</a></p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/track.js') }}"></script>
+</body>
+</html>

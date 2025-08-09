@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Home - Version A</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+    // make session info available to JS
+    window.APP = {
+      username: "{{ username }}",
+      version: "{{ version }}"
+    };
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Home — Version A</h1>
+    <p>Welcome, <strong>{{ username }}</strong> — you are in <strong>A</strong>.</p>
+
+    <button id="ctaA" class="big" onclick="track('ctaA')">Click Me (A)</button>
+    <p><small>Version A uses a blue CTA.</small></p>
+
+    <p><a href="{{ url_for('logout') }}">Logout</a></p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/track.js') }}"></script>
+</body>
+</html>
